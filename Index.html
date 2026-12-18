@@ -1,0 +1,12 @@
+python - <<'PY'
+from pathlib import Path
+p=Path('SETS-Copy.txt')
+s=p.read_text()
+if 'for name in files:' in s:
+ s=s.replace('for name in files:',"""for original, alternative in [('README.md','SETS-README.md'),('.gitignore','SETS-gitignore.txt')]:
+    if Path(original).exists():
+        files[alternative] = files.pop(original)
+for name in files:""")
+p.write_text(s)
+PY
+d=$(mktemp -d); (cd "$d" && echo original > README.md && bash /workspace/SETS-Copy.txt && cat README.md); diff -qr SETS-Java/src "$d/src"; cmp SETS-Java/pom.xml "$d/pom.xml"; cmp SETS-Java/Dockerfile "$d/Dockerfile"
